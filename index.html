@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conceptos Clave Aplicados</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    margin:0;
+    background: linear-gradient(135deg,#1f1c2c,#928DAB);
+    color:white;
+}
+
+/* ENCABEZADO */
+header{
+    text-align:center;
+    padding:20px;
+    position:relative;
+}
+
+.logo-left{
+    position:absolute;
+    left:20px;
+    top:10px;
+    width:70px;
+}
+
+.logo-right{
+    position:absolute;
+    right:20px;
+    top:10px;
+    width:70px;
+}
+
+h1{
+    margin:10px 0 5px;
+    font-size:26px;
+}
+
+h3{
+    margin:0;
+    font-weight:normal;
+}
+
+/* CONTENEDOR */
+.container{
+    background:white;
+    color:#333;
+    margin:20px;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* INPUTS */
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0 15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+textarea{
+    height:80px;
+}
+
+/* BOTONES */
+button{
+    background:#6C63FF;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#5146d9;
+}
+
+/* CANVAS */
+canvas{
+    border:2px dashed #999;
+    border-radius:10px;
+    background:white;
+    margin-top:10px;
+    touch-action: none;
+}
+
+/* PIE */
+footer{
+    text-align:center;
+    padding:15px;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <!-- CAMBIA POR TUS LOGOS -->
+    <img src="utld.png" class="logo-left">
+    <img src="renders.png" class="logo-right">
+
+    <h1>DIRECCIÓN DE EQUIPOS DE ALTO RENDIMIENTO</h1>
+    <h3>Ing. Braulio Aldair Gutierrez G.</h3>
+</header>
+
+<div class="container">
+
+    <h3>Registro del alumno</h3>
+    <input type="text" placeholder="Nombre del alumno">
+    <input type="text" placeholder="Matrícula">
+    <input type="text" placeholder="Carrera">
+
+    <h3>Actividad 1: Contesta las siguientes preguntas</h3>
+
+    <b>1.Explica el concepto en palabras simples: Empatía</b>
+    <textarea></textarea>
+    <b>¿Por qué es importante en un equipo?</b>
+    <textarea></textarea>
+
+    <b>2.Explica el concepto en palabras simples: Empoderamiento (Empowerment)</b>
+    <textarea></textarea>
+    <b>¿Por qué es importante en un equipo?</b>
+    <textarea></textarea>
+
+    <b>3.Explica el concepto en palabras simples: Acompañamiento (Coaching)</b>
+    <textarea></textarea>
+    <b>¿Por qué es importante en un equipo?</b>
+    <textarea></textarea>
+
+    <h3>Actividad 2: Dibuja</h3>
+
+    <p>Dibuja o describe un caso real:</p>
+
+    <canvas id="canvas" width="400" height="250"></canvas><br>
+    <button onclick="limpiarCanvas()">🧹 Limpiar dibujo</button>
+
+    <b style="display:block; margin-top:15px;">Descripción del ejemplo:</b>
+    <textarea></textarea>
+
+    <button onclick="descargarPDF()">📄 Descargar PDF</button>
+
+</div>
+
+<footer>
+    Universidad Tecnológica de La Laguna Durango
+</footer>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let dibujando = false;
+
+// ===== FUNCIONES =====
+function iniciarDibujo(x, y){
+    dibujando = true;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+}
+
+function dibujarLinea(x, y){
+    if(!dibujando) return;
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+
+    ctx.lineTo(x, y);
+    ctx.stroke();
+}
+
+function terminarDibujo(){
+    dibujando = false;
+    ctx.beginPath();
+}
+
+// ===== MOUSE =====
+canvas.addEventListener("mousedown", (e) => {
+    iniciarDibujo(e.offsetX, e.offsetY);
+});
+
+canvas.addEventListener("mousemove", (e) => {
+    dibujarLinea(e.offsetX, e.offsetY);
+});
+
+canvas.addEventListener("mouseup", terminarDibujo);
+canvas.addEventListener("mouseleave", terminarDibujo);
+
+// ===== TOUCH =====
+canvas.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const touch = e.touches[0];
+    iniciarDibujo(touch.clientX - rect.left, touch.clientY - rect.top);
+});
+
+canvas.addEventListener("touchmove", (e) => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const touch = e.touches[0];
+    dibujarLinea(touch.clientX - rect.left, touch.clientY - rect.top);
+});
+
+canvas.addEventListener("touchend", terminarDibujo);
+
+// ===== LIMPIAR =====
+function limpiarCanvas(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+// ===== PDF =====
+function descargarPDF(){
+    window.print();
+}
+</script>
+
+</body>
+</html>
